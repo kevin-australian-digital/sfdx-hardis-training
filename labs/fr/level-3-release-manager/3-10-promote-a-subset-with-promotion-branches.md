@@ -1,11 +1,11 @@
 ---
 id: lab-3-10
-title: "Lab 3.10 - Promouvoir un sous-ensemble avec les promotion branches (Beta)"
+title: "Lab 3.10 - Promouvoir un sous-ensemble avec les promotion branches"
 description: "Transportez trois User Stories approuvées sur cinq de uat vers preprod avec une promotion branch sfdx-hardis, résolvez le conflit de cherry-pick qu'elle soulève, et mesurez ce que ce raccourci coûte."
 level: 3
 lab: 10
 lang: fr
-source_rev: "79f10416e7c6c09eb6de8aa434cfd94fa40163ae"
+source_rev: "591b8d964d0fe5191366333a73b28519ad5606e8"
 screenshots:
   - annotated/vscode/welcome-custom-menu-3
   - annotated/vscode/pipeline-config-danger--promotion-branches
@@ -25,11 +25,11 @@ depends_on:
   docs: [salesforce-devops-promotion-branches, salesforce-devops-retrofit, hardis/project/promotion/create]
 ---
 
-# Lab 3.10 - Promouvoir un sous-ensemble avec les promotion branches (Beta)
+# Lab 3.10 - Promouvoir un sous-ensemble avec les promotion branches
 
 **Niveau** : 3 Release Manager
 
-**Durée** : ~1 h 15<!-- observed --> (observé : médiane 1 h 16, 11 participants, le plus rapide 39 min)<!-- /observed -->
+**Durée** : ~1 h 35<!-- observed --> (observé : médiane 1 h 36, 18 participants, le plus rapide 38 min)<!-- /observed -->
 
 **Vous allez** : livrer en preprod trois User Stories approuvées pendant que deux autres restent en
 UAT, résoudre le conflit que l'une d'elles traîne avec elle, et remettre la pipeline d'aplomb
@@ -97,9 +97,9 @@ chaque promotion depuis.
 
 3. Lisez la ligne en haut de cet onglet avant tout le reste : *Use these settings with caution, be
    sure to understand their impact as they drift from DevOps best practices.*
-4. Vérifiez que **Enable promotion branches (Beta)** **(1)** affiche **Enabled** : la fonctionnalité
+4. Vérifiez que **Enable promotion branches** **(1)** affiche **Enabled** : la fonctionnalité
    est active pour tout le projet
-5. Vérifiez que **Allowed promotion steps (Beta)** **(2)** contient une ligne, source `uat` et cible
+5. Vérifiez que **Allowed promotion steps** **(2)** contient une ligne, source `uat` et cible
    `preprod` : la seule étape sur laquelle un release manager peut ici assembler une promotion
 
 #### Pourquoi
@@ -239,7 +239,7 @@ Rappel : [Lab 3.5](3-5-promote-to-uat-and-write-release-notes.md)
 1. Ouvrez le panneau **DevOps Pipeline** et cliquez sur le nœud `uat`. La fenêtre qui s'ouvre est
    celle que le [Lab 3.5](3-5-promote-to-uat-and-write-release-notes.md) utilisait pour lire une fenêtre de promotion, avec deux choses dessus qui ne
    servaient à rien jusqu'ici : une case à cocher sur chaque ligne de User Story **(1)**, et
-   **Create promotion from uat (Beta)** dans le pied de la fenêtre **(2)**
+   **Create promotion from uat** dans le pied de la fenêtre **(2)**
 
    ![La fenêtre de branche d'uat, avec les cases à cocher et le bouton Create promotion](../../_assets/annotated/vscode/pipeline-branch-modal-promotion--pick-what-goes.png)
 
@@ -248,8 +248,7 @@ Rappel : [Lab 3.5](3-5-promote-to-uat-and-write-release-notes.md)
    laissez US-060 et US-058 tranquilles
 3. Laissez aussi décochées les Pull Requests plus anciennes en dessous : le retrofit du [Lab 3.7](3-7-hotfix-and-retrofit.md) et
    la configuration du [Lab 3.8](3-8-monitor-your-production-org.md)
-4. Le libellé du bouton compte ce que vous avez coché : **Create promotion from uat (3 selected)
-   (Beta)**. Cliquez dessus
+4. Le libellé du bouton compte ce que vous avez coché : **Create promotion from uat (3 selected)**. Cliquez dessus
 5. Un onglet d'exécution de commande s'ouvre. Il liste ce qui attend dans `uat`, puis pose une seule
    question, **Select the Pull Requests to carry in the promotion branch**, avec vos trois stories
    déjà cochées **(1)**. Relisez la liste une fois et confirmez **(2)**
@@ -283,7 +282,7 @@ vu US-058.
 
 #### À faire : répondre à la question du conflit
 
-1. La commande demande quoi faire d'US-059, et propose quatre réponses **(1)**. Prenez la première,
+1. La commande demande quoi faire d'US-059, et propose sept réponses **(1)**. Prenez la première,
    **Recommended: commit this User Story and every following conflict with their conflict markers,
    without asking again**
 
@@ -297,9 +296,19 @@ vu US-058.
 #### Pourquoi cette réponse
 
 La promotion est assemblée en entier, conflit compris, et vous le résolvez en une passe sur la
-branche ensuite, à l'étape 6. Les trois autres réponses sont pour d'autres semaines : laisser la
-story de côté, committer celle-ci avec ses marqueurs mais redemander au prochain conflit, ou tout
-arrêter et tout défaire.
+branche ensuite, à l'étape 6. Les autres réponses, dans l'ordre où la question les liste, sont pour
+d'autres semaines : committer celle-ci avec ses marqueurs mais redemander au prochain conflit,
+résoudre ce conflit tout de suite dans l'éditeur pendant que la commande attend, laisser la story de
+côté, les deux réponses risquées ci-dessous, ou tout arrêter et tout défaire.
+
+Les deux réponses marquées **(risky)** gardent le côté `uat` de chaque ligne en conflit, et personne
+ne relit ce qu'elles ont décidé. Ici, elles garderaient la ligne et le droit Warranty Years que
+l'étape 6 supprime à la main, et qui appartiennent à US-058, une story que cette promotion laisse
+de côté. Cette semaine, la validation le verrait quand même, parce que `preprod` n'a pas de champ
+`Warranty_Years__c` et que le déploiement échoue. Avec un champ qui existe déjà dans `preprod`,
+rien ne le verrait : les fichiers sont seulement listés, sous un avertissement dans la description
+de la Pull Request et à la fin du message de commit de la story, pour que quelqu'un les relise avant
+le merge.
 
 Le log continue jusqu'au bout :
 
@@ -912,7 +921,7 @@ un agent, ou dans un autre éditeur, ça passe.
 
 ## Pour aller plus loin
 
-- [Promotion branches (Beta)](https://sfdx-hardis.cloudity.com/salesforce-devops-promotion-branches/)
+- [Promotion branches](https://sfdx-hardis.cloudity.com/salesforce-devops-promotion-branches/)
 - [hardis:project:promotion:create](https://sfdx-hardis.cloudity.com/hardis/project/promotion/create/)
 - [Retrofit](https://sfdx-hardis.cloudity.com/salesforce-devops-retrofit/), l'étape qui suit chaque
   promotion branch

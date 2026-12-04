@@ -5,7 +5,7 @@ description: "Livrez une User Story Salesforce de bout en bout sans pas-à-pas :
 level: 1
 lab: 7
 lang: fr
-source_rev: "2af666086e82bea048bb45552730eedaac691570"
+source_rev: "4e709a31be6665a7bd5313db26591a48ac440ebd"
 screenshots:
   - annotated/web/github-star-sfdx-hardis
 depends_on:
@@ -20,7 +20,7 @@ depends_on:
 
 **Niveau** : 1 Contributeur, les bases
 
-**Durée** : ~25 min<!-- observed --> (observé : médiane 27 min, 37 participants, le plus rapide 7 min)<!-- /observed -->
+**Durée** : ~25 min<!-- observed --> (observé : médiane 28 min, 52 participants, le plus rapide 7 min)<!-- /observed -->
 
 **Vous allez** : refaire toute la boucle sans pas-à-pas, la seule façon de savoir si vous l'avez
 apprise.
@@ -136,6 +136,11 @@ les contrôles ci-dessus, et répond sur l'issue. Personne ne le relit à la mai
 généralement deux minutes. Si quelque chose ne se vérifie pas, le commentaire nomme le lab exact et
 ce qu'il a cherché, vous corrigez, et vous modifiez l'issue pour le relancer.
 
+Les fichiers ne suffisent pas à eux seuls. Le job lit aussi, sur GitHub, la Pull Request par
+laquelle chaque lab s'est terminé, et vérifie que **Simulate Deployment (sfdx-hardis)** a tourné
+dessus contre votre org. C'est la trace du travail lui-même, et la raison pour laquelle chaque lab
+se merge par une Pull Request aux contrôles verts plutôt que par un push.
+
 Votre fork doit être public pour que l'audit
 puisse le lire. S'il est privé, la commande propose de le rendre public.
 
@@ -170,9 +175,8 @@ Il est recommandé pour tout contributeur, et obligatoire avant le Niveau 3.
 ## Sur un vrai projet
 
 Votre équipe n'a pas encore de pipeline comme celle-ci ? En mettre une en place sur une org qui a
-des années d'histoire, c'est ce que [Cloudity](https://sfdx-hardis.cloudity.com/salesforce-devops-home/#get-help-from-cloudity), la société derrière sfdx-hardis et ce
+des années d'histoire, c'est ce que [Cloudity](https://sfdx-hardis.cloudity.com/salesforce-professional-services/), la société derrière sfdx-hardis et ce
 cours, fait pour ses clients : mise en place, formation et support. C'est l'une de ses pratiques, à
 côté d'Agentforce, de Revenue Cloud, de Field Service et [des autres](https://cloudity.com/fr/services/?utm_source=sfdx-hardis-training&utm_medium=referral&utm_campaign=capstone-1).
 
-[![Cloudity, conseil Salesforce : Agentforce, Data Cloud, Revenue Cloud, Field Service, Marketing Cloud, intégration, services managés, DevOps](../../_assets/brand/cloudity-services-fr.png){ .cloudity-banner .wide-only loading=lazy }](https://cloudity.com/fr/services/?utm_source=sfdx-hardis-training&utm_medium=referral&utm_campaign=capstone-1)
-[![Cloudity, conseil Salesforce : Agentforce, Data Cloud, Revenue Cloud, Field Service, Marketing Cloud, intégration, services managés, DevOps](../../_assets/brand/cloudity-services-fr-narrow.png){ .cloudity-banner .narrow-only loading=lazy }](https://cloudity.com/fr/services/?utm_source=sfdx-hardis-training&utm_medium=referral&utm_campaign=capstone-1)
+<!-- cloudity-services: capstone-1 -->

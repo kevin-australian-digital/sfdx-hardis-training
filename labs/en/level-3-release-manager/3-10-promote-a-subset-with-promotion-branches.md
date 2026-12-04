@@ -1,6 +1,6 @@
 ---
 id: lab-3-10
-title: "Lab 3.10 - Promote a subset with promotion branches (Beta)"
+title: "Lab 3.10 - Promote a subset with promotion branches"
 description: "Carry three approved User Stories out of five from uat to preprod with an sfdx-hardis promotion branch, solve the cherry-pick conflict it raises, and weigh what that shortcut costs."
 level: 3
 lab: 10
@@ -25,11 +25,11 @@ depends_on:
   docs: [salesforce-devops-promotion-branches, salesforce-devops-retrofit, hardis/project/promotion/create]
 ---
 
-# Lab 3.10 - Promote a subset with promotion branches (Beta)
+# Lab 3.10 - Promote a subset with promotion branches
 
 **Level**: 3 Release Manager
 
-**Time**: ~1 h 15<!-- observed --> (observed: median 1 h 16, 11 learners, fastest 39 min)<!-- /observed -->
+**Time**: ~1 h 35<!-- observed --> (observed: median 1 h 36, 18 learners, fastest 38 min)<!-- /observed -->
 
 **You will**: ship three approved User Stories to preprod while two others stay behind in UAT, solve
 the conflict that one of them drags along, and put the pipeline back afterwards, using the one
@@ -94,9 +94,9 @@ pipeline with every promotion since.
 
 3. Read the line at the top of that tab before anything else: *Use these settings with caution, be
    sure to understand their impact as they drift from DevOps best practices.*
-4. Check that **Enable promotion branches (Beta)** **(1)** reads **Enabled**: the feature is on for
+4. Check that **Enable promotion branches** **(1)** reads **Enabled**: the feature is on for
    the whole project
-5. Check that **Allowed promotion steps (Beta)** **(2)** holds one row, source `uat` and target
+5. Check that **Allowed promotion steps** **(2)** holds one row, source `uat` and target
    `preprod`: the only step a release manager here may assemble a promotion on
 
 #### Why
@@ -231,7 +231,7 @@ Refresher: [Lab 3.5](3-5-promote-to-uat-and-write-release-notes.md)
 
 1. Open the **DevOps Pipeline** panel and click the `uat` node. The window that opens is the one
    [Lab 3.5](3-5-promote-to-uat-and-write-release-notes.md) used to read a promotion window, with two things on it that were doing nothing until
-   now: a checkbox on each User Story row **(1)**, and **Create promotion from uat (Beta)** in the
+   now: a checkbox on each User Story row **(1)**, and **Create promotion from uat** in the
    footer **(2)**
 
    ![The uat branch window, with the checkboxes and the Create promotion button](../../_assets/annotated/vscode/pipeline-branch-modal-promotion--pick-what-goes.png)
@@ -240,7 +240,7 @@ Refresher: [Lab 3.5](3-5-promote-to-uat-and-write-release-notes.md)
    first, the third and the fourth, US-061, US-059 and US-057, and leave US-060 and US-058 alone
 3. Leave the older Pull Requests under them unticked too: the retrofit of [Lab 3.7](3-7-hotfix-and-retrofit.md) and the
    configuration of [Lab 3.8](3-8-monitor-your-production-org.md)
-4. The button label counts what you ticked: **Create promotion from uat (3 selected) (Beta)**. Click
+4. The button label counts what you ticked: **Create promotion from uat (3 selected)**. Click
    it
 5. A command execution tab opens. It lists what is waiting in `uat`, then asks one question,
    **Select the Pull Requests to carry in the promotion branch**, with your three stories already
@@ -274,7 +274,7 @@ top of US-058, and `preprod` has never seen US-058.
 
 #### Do: answer the conflict question
 
-1. The command asks what to do with US-059, and offers four answers **(1)**. Take the first one,
+1. The command asks what to do with US-059, and offers seven answers **(1)**. Take the first one,
    **Recommended: commit this User Story and every following conflict with their conflict markers,
    without asking again**
 
@@ -288,8 +288,18 @@ top of US-058, and `preprod` has never seen US-058.
 #### Why this answer
 
 The promotion is assembled whole, conflict included, and you solve it in one pass on the branch
-afterwards, in step 6. The other three answers are for other weeks: leave the story out, commit this
-one with its markers but ask again on the next conflict, or stop and undo everything.
+afterwards, in step 6. The other answers, in the order the question lists them, are for other weeks:
+commit this one with its markers but ask again on the next conflict, solve this conflict now in the
+editor while the command waits, leave the story out, the two risky ones below, or stop and undo
+everything.
+
+The two answers marked **(risky)** keep the `uat` side of every conflicting line, and nobody reads
+what they decided. Here they would keep the Warranty Years row and grant that step 6 deletes by
+hand, which belong to US-058, a story this promotion leaves behind. This week the validation would
+still catch it, because `preprod` has no `Warranty_Years__c` field and the deployment fails. With a
+field that already exists in `preprod`, nothing would: the files are only listed, under a warning
+in the Pull Request description and at the end of the commit message of the story, for somebody to
+read before merging.
 
 The log goes on to the end:
 
@@ -881,7 +891,7 @@ passes.
 
 ## Go deeper
 
-- [Promotion branches (Beta)](https://sfdx-hardis.cloudity.com/salesforce-devops-promotion-branches/)
+- [Promotion branches](https://sfdx-hardis.cloudity.com/salesforce-devops-promotion-branches/)
 - [hardis:project:promotion:create](https://sfdx-hardis.cloudity.com/hardis/project/promotion/create/)
 - [Retrofit](https://sfdx-hardis.cloudity.com/salesforce-devops-retrofit/), the step that follows
   every promotion branch

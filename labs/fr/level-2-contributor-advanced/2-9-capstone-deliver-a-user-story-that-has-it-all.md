@@ -5,7 +5,7 @@ description: "Livrez une User Story Salesforce avec une dépendance à vérifier
 level: 2
 lab: 9
 lang: fr
-source_rev: "5cb0e49462a494866ba7e6f526eb9d5c5c9cb4df"
+source_rev: "0c83d96378e67d28cef1b649d80f6b9424a5371c"
 screenshots:
   - annotated/web/github-star-megalinter
 depends_on:
@@ -13,14 +13,14 @@ depends_on:
   flags: []
   config: [commandsPostDeploy, autoCleanTypes]
   panels: [pipeline, deploymentAction, dataWorkbench]
-  docs: [salesforce-devops-work-on-user-story-deployment-actions]
+  docs: [salesforce-devops-work-on-user-story-deployment-actions, salesforce-devops-work-on-user-story-deployment-actions-data]
 ---
 
 # Lab 2.9 - Épreuve finale : livrer une User Story qui a tout
 
 **Niveau** : 2 Contributeur avancé
 
-**Durée** : ~50 min<!-- observed --> (observé : médiane 54 min, 12 participants, le plus rapide 23 min)<!-- /observed -->
+**Durée** : ~45 min<!-- observed --> (observé : médiane 48 min, 23 participants, le plus rapide 19 min)<!-- /observed -->
 
 **Vous allez** : livrer une story qui contient une dépendance à vérifier, une deployment action de
 données et un collègue qui travaille sur le même permission set, sans pas-à-pas.
@@ -221,10 +221,9 @@ d'authentification de CI correcte, pas de monitoring. Le Niveau 3, c'est le term
 ## Sur un vrai projet
 
 Tout ce que le Niveau 2 a mis sur votre route arrive aussi sur les vrais projets, en général le jour
-d'une release. [Cloudity](https://sfdx-hardis.cloudity.com/salesforce-devops-home/#get-help-from-cloudity), la société derrière sfdx-hardis et ce cours, forme les équipes
+d'une release. [Cloudity](https://sfdx-hardis.cloudity.com/salesforce-professional-services/), la société derrière sfdx-hardis et ce cours, forme les équipes
 de delivery et reste joignable après la mise en production. Elle mène aussi ses propres projets
 Salesforce, d'Agentforce et Revenue Cloud à Field Service :
 [voir ce qu'elle fait](https://cloudity.com/fr/services/?utm_source=sfdx-hardis-training&utm_medium=referral&utm_campaign=capstone-2).
 
-[![Cloudity, conseil Salesforce : Agentforce, Data Cloud, Revenue Cloud, Field Service, Marketing Cloud, intégration, services managés, DevOps](../../_assets/brand/cloudity-services-fr.png){ .cloudity-banner .wide-only loading=lazy }](https://cloudity.com/fr/services/?utm_source=sfdx-hardis-training&utm_medium=referral&utm_campaign=capstone-2)
-[![Cloudity, conseil Salesforce : Agentforce, Data Cloud, Revenue Cloud, Field Service, Marketing Cloud, intégration, services managés, DevOps](../../_assets/brand/cloudity-services-fr-narrow.png){ .cloudity-banner .narrow-only loading=lazy }](https://cloudity.com/fr/services/?utm_source=sfdx-hardis-training&utm_medium=referral&utm_campaign=capstone-2)
+<!-- cloudity-services: capstone-2 -->

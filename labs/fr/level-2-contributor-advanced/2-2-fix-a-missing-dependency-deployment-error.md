@@ -5,7 +5,7 @@ description: "Modifiez un flow Salesforce existant, puis lisez correctement un c
 level: 2
 lab: 2
 lang: fr
-source_rev: "d8b2e7ab77642413a79fd1662a9260ed987dae58"
+source_rev: "3607545e25965d9bc4ec351ab24c8ba98b4c0f86"
 screenshots:
   - annotated/vscode/package-xml-filtered
   - annotated/vscode/editor-field-file
@@ -31,7 +31,7 @@ depends_on:
 
 **Niveau** : 2 Contributeur avancé
 
-**Durée** : ~30 min<!-- observed --> (observé : médiane 30 min, 12 participants, le plus rapide 8 min)<!-- /observed -->
+**Durée** : ~35 min<!-- observed --> (observé : médiane 35 min, 22 participants, le plus rapide 17 min)<!-- /observed -->
 
 **Vous allez** : modifier un flow qui tourne déjà en production, rencontrer votre premier contrôle de
 déploiement en échec, lire l'erreur correctement, et trouver ce que votre package a oublié.
@@ -210,9 +210,10 @@ Rappel : [Lab 1.5](../level-1-contributor-basics/1-5-retrieve-commit-and-publish
 
    ![La carte Save / Publish du panneau DevOps Pipeline](../../_assets/annotated/vscode/pipeline-cards--save-publish.png)
 
-5. Poussez, ouvrez la Pull Request vers `integration` dans votre fork (votre copie personnelle du
-   repository du cours sur GitHub, par exemple `github.com/my-username/sfdx-hardis-training`), et
-   attendez
+5. En bas du panneau, cliquez sur **Create Pull Request**, comme dans le [Lab 1.6](../level-1-contributor-basics/1-6-pull-request-deployment-check-and-merge.md) :
+   elle ouvre la Pull Request vers `integration` dans votre fork (votre copie personnelle du
+   repository du cours sur GitHub, par exemple `github.com/my-username/sfdx-hardis-training`).
+   Créez-la, et attendez
 
 !!! warning "Regardez ce que vous n'avez pas récupéré"
     Le retriever a aussi listé `Installation__c.Crew_Warning_Sent__c`, le champ que vous avez créé en
